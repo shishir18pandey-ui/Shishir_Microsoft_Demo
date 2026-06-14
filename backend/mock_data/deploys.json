@@ -1,0 +1,78 @@
+[
+  {
+    "id": "deploy-2847",
+    "service": "payments-service",
+    "timestamp": "2024-01-15T14:32:00Z",
+    "author": "jchen",
+    "commit_sha": "a3f8c2d",
+    "commit_message": "refactor: migrate payment validation to new schema",
+    "changes": [
+      "src/validators/payment_validator.py",
+      "src/models/transaction.py",
+      "src/handlers/checkout.py"
+    ],
+    "rollback_available": true,
+    "feature_flags": ["new_payment_schema_v2"],
+    "status": "success"
+  },
+  {
+    "id": "deploy-2846",
+    "service": "api-gateway",
+    "timestamp": "2024-01-15T13:15:00Z",
+    "author": "mrodriguez",
+    "commit_sha": "b7e1f4a",
+    "commit_message": "feat: add rate limiting to /api/v2 endpoints",
+    "changes": [
+      "src/middleware/rate_limiter.py",
+      "config/rate_limits.yaml"
+    ],
+    "rollback_available": true,
+    "feature_flags": [],
+    "status": "success"
+  },
+  {
+    "id": "deploy-2845",
+    "service": "user-service",
+    "timestamp": "2024-01-15T11:45:00Z",
+    "author": "akim",
+    "commit_sha": "c9d2e3b",
+    "commit_message": "fix: correct timezone handling in user preferences",
+    "changes": [
+      "src/models/user_preferences.py"
+    ],
+    "rollback_available": true,
+    "feature_flags": [],
+    "status": "success"
+  },
+  {
+    "id": "deploy-2844",
+    "service": "payments-service",
+    "timestamp": "2024-01-14T16:20:00Z",
+    "author": "jchen",
+    "commit_sha": "d4f5a6c",
+    "commit_message": "chore: update payment SDK to v3.2.1",
+    "changes": [
+      "requirements.txt",
+      "src/clients/stripe_client.py"
+    ],
+    "rollback_available": true,
+    "feature_flags": [],
+    "status": "success"
+  },
+  {
+    "id": "deploy-2843",
+    "service": "notification-service",
+    "timestamp": "2024-01-14T10:00:00Z",
+    "author": "lpark",
+    "commit_sha": "e5g6h7i",
+    "commit_message": "feat: add SMS fallback for failed email notifications",
+    "changes": [
+      "src/channels/sms_handler.py",
+      "src/channels/email_handler.py",
+      "config/notification_config.yaml"
+    ],
+    "rollback_available": true,
+    "feature_flags": ["sms_fallback_enabled"],
+    "status": "success"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "services": {
+    "payments-service": {
+      "status": "degraded",
+      "dependencies": ["database_postgres", "stripe_api", "redis_cache"],
+      "health_check": "/health",
+      "last_healthy": "2024-01-15T14:34:00Z"
+    },
+    "api-gateway": {
+      "status": "degraded",
+      "dependencies": ["payments-service", "user-service", "notification-service"],
+      "health_check": "/health",
+      "last_healthy": "2024-01-15T14:36:00Z"
+    },
+    "user-service": {
+      "status": "healthy",
+      "dependencies": ["database_postgres", "redis_cache"],
+      "health_check": "/health",
+      "last_healthy": "2024-01-15T14:38:00Z"
+    },
+    "notification-service": {
+      "status": "healthy",
+      "dependencies": ["redis_cache", "sendgrid_api", "twilio_api"],
+      "health_check": "/health",
+      "last_healthy": "2024-01-15T14:38:00Z"
+    }
+  },
+  "external_dependencies": {
+    "stripe_api": {
+      "status": "healthy",
+      "latency_ms": 45,
+      "last_checked": "2024-01-15T14:38:00Z",
+      "status_page": "https://status.stripe.com — all systems operational"
+    },
+    "sendgrid_api": {
+      "status": "healthy",
+      "latency_ms": 82,
+      "last_checked": "2024-01-15T14:38:00Z"
+    },
+    "twilio_api": {
+      "status": "healthy",
+      "latency_ms": 60,
+      "last_checked": "2024-01-15T14:38:00Z"
+    },
+    "database_postgres": {
+      "status": "stressed",
+      "connection_pool_pct": 78,
+      "replication_lag_ms": 12,
+      "last_checked": "2024-01-15T14:38:00Z",
+      "note": "Elevated connection usage correlating with payments-service retry storms"
+    },
+    "redis_cache": {
+      "status": "healthy",
+      "memory_usage_pct": 34,
+      "hit_rate_pct": 97.2,
+      "last_checked": "2024-01-15T14:38:00Z"
+    }
+  }
+}

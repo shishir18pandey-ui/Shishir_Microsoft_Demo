@@ -1,0 +1,30 @@
+2024-01-15T14:35:22Z [payments-service] INFO  Request received: POST /api/v1/payments/process
+2024-01-15T14:35:22Z [payments-service] DEBUG Validating payment payload for order_id=ORD-9823
+2024-01-15T14:35:22Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:35:22Z [payments-service] ERROR Traceback (most recent call last):
+  File "src/handlers/checkout.py", line 87, in process_payment
+    validated = self.validator.validate(payload)
+  File "src/validators/payment_validator.py", line 142, in validate
+    currency = payload.metadata.currency_code
+AttributeError: 'NoneType' object has no attribute 'currency_code'
+2024-01-15T14:35:23Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9823)
+2024-01-15T14:35:45Z [payments-service] INFO  Request received: POST /api/v1/payments/process
+2024-01-15T14:35:45Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:35:45Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9841)
+2024-01-15T14:36:01Z [api-gateway] WARN  Upstream payments-service returning 500s, circuit breaker at 60% threshold
+2024-01-15T14:36:12Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:36:12Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9855)
+2024-01-15T14:36:30Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:36:30Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9862)
+2024-01-15T14:36:45Z [api-gateway] ERROR Circuit breaker OPEN for payments-service — all payment requests failing
+2024-01-15T14:36:45Z [api-gateway] WARN  Returning 503 Service Unavailable for /api/v1/payments/* routes
+2024-01-15T14:37:00Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:37:00Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9870)
+2024-01-15T14:37:15Z [notification-service] INFO  Alert triggered: payments_error_rate_critical sent to #incidents channel
+2024-01-15T14:37:20Z [payments-service] INFO  Request received: GET /api/v1/payments/status/ORD-9800 (healthy — read path unaffected)
+2024-01-15T14:37:20Z [payments-service] INFO  HTTP 200 returned for GET /api/v1/payments/status/ORD-9800
+2024-01-15T14:37:45Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:37:45Z [payments-service] ERROR HTTP 500 returned for POST /api/v1/payments/process (order_id=ORD-9878)
+2024-01-15T14:38:00Z [database] WARN  Connection pool utilization at 78% — elevated query queue detected
+2024-01-15T14:38:10Z [payments-service] ERROR PaymentValidationError: 'NoneType' object has no attribute 'currency_code' in payment_validator.py:142
+2024-01-15T14:38:10Z [payments-service] ERROR Retry exhausted for order_id=ORD-9885, moving to dead letter queue
